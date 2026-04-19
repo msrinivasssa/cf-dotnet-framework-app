@@ -1,0 +1,16 @@
+---
+applications:
+  - name: dotnet-framework-windows-app
+    path: publish
+    buildpack: hwc_buildpack
+    random-route: true
+    memory: 512M
+    instances: 1
+    stack: windows2022
+    # Do not list block-storage under services: unless your Windows Diego cells advertise the
+    # broker’s volume driver. Otherwise scheduling fails with:
+    #   found no compatible cell with required volume drivers
+    # Bind after push (when supported): cf bind-service dotnet-framework-windows-app INSTANCE_NAME
+    # Or uncomment below once operators confirm driver + stack compatibility.
+    # services:
+    #   - sample-block-storage-svc

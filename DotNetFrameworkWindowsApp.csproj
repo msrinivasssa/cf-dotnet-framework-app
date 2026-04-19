@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>DotNetFrameworkWindowsApp</RootNamespace>
+    <AssemblyName>DotNetFrameworkWindowsApp</AssemblyName>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <IntermediateOutputPath>obj\$(Configuration)\</IntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNet.WebApi" Version="5.2.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Global.asax" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Web.config" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- HWC expects IIS-style layout: Web.config at app root and managed assemblies under bin\. -->
+  <Target Name="LayoutForHwc" AfterTargets="Publish">
+    <PropertyGroup>
+      <_HwcBin>$(PublishDir)bin\</_HwcBin>
+    </PropertyGroup>
+    <MakeDir Directories="$(_HwcBin)" />
+    <ItemGroup>
+      <_HwcRootDlls Include="$(PublishDir)*.dll" />
+      <_HwcRootPdbs Include="$(PublishDir)*.pdb" />
+    </ItemGroup>
+    <Move SourceFiles="@(_HwcRootDlls)" DestinationFolder="$(_HwcBin)" Condition="@(_HwcRootDlls->Count()) &gt; 0" />
+    <Move SourceFiles="@(_HwcRootPdbs)" DestinationFolder="$(_HwcBin)" Condition="@(_HwcRootPdbs->Count()) &gt; 0" />
+  </Target>
+</Project>

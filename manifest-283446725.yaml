@@ -1,0 +1,8 @@
+applications:
+- name: dotnet-framework-windows-app
+  instances: 1
+  path: publish
+  memory: 512M
+  random-route: true
+  stack: windows2022
+  buildpack: hwc_buildpack
